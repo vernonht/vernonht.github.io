@@ -23,7 +23,7 @@ function Mindmap({ markdown }: MindmapProps) {
     const mindmap = Markmap.create(
       svg,
       { autoFit: true, duration: 300, initialExpandLevel: 2 },
-      root,
+      root
     )
 
     const fit = () => {

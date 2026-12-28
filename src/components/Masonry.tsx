@@ -125,11 +125,7 @@ function Masonry() {
         </p>
         <div className="masonry-grid">
           {masonryItems.map((item, index) => (
-            <article
-              key={item.id}
-              data-aos="fade-up"
-              data-aos-delay={160 + index * 60}
-            >
+            <article key={item.id} data-aos="fade-up" data-aos-delay={160 + index * 60}>
               <div className={`masonry-card masonry-card--${item.variant}`}>
                 {item.metric && (
                   <div className="masonry-metric">

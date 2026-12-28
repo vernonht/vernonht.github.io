@@ -78,7 +78,9 @@ function Projects() {
   const closeModal = useCallback(() => setModal(null), [])
 
   const prev = useCallback(() => {
-    setModal((m) => m && { ...m, index: (m.index - 1 + m.screenshots.length) % m.screenshots.length })
+    setModal(
+      (m) => m && { ...m, index: (m.index - 1 + m.screenshots.length) % m.screenshots.length }
+    )
   }, [])
 
   const next = useCallback(() => {
@@ -156,10 +158,18 @@ function Projects() {
             <img src={modal.screenshots[modal.index]} alt={`Screenshot ${modal.index + 1}`} />
             {modal.screenshots.length > 1 && (
               <>
-                <button className="image-modal-nav image-modal-prev" onClick={prev} aria-label="Previous">
+                <button
+                  className="image-modal-nav image-modal-prev"
+                  onClick={prev}
+                  aria-label="Previous"
+                >
                   <i className="fas fa-chevron-left"></i>
                 </button>
-                <button className="image-modal-nav image-modal-next" onClick={next} aria-label="Next">
+                <button
+                  className="image-modal-nav image-modal-next"
+                  onClick={next}
+                  aria-label="Next"
+                >
                   <i className="fas fa-chevron-right"></i>
                 </button>
                 <span className="image-modal-counter">

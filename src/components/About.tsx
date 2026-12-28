@@ -41,11 +41,11 @@ function About() {
           ...skills.map((skill) => `- ${skill}`),
         ]),
       ].join('\n'),
-    [],
+    []
   )
 
   const handleShowSkillMap = () => {
-    setShowSkillMap(prev => !prev)
+    setShowSkillMap((prev) => !prev)
   }
 
   return (
@@ -80,46 +80,48 @@ function About() {
               <h3 data-aos="fade-up" data-aos-delay="100">
                 Skills
               </h3>
-              <button className="btn btn-secondary btn-secondary--small" onClick={handleShowSkillMap}>
+              <button
+                className="btn btn-secondary btn-secondary--small"
+                onClick={handleShowSkillMap}
+              >
                 {showSkillMap ? 'Show Skill List' : 'Show Skill Map'}
               </button>
             </div>
-            {!showSkillMap && Object.entries(skillCategories).map(([category, skills], categoryIndex) => (
-              <div key={category} className="skill-category">
-                <h4 data-aos="fade-up">{category}</h4>
-                <ul className="skills-list">
-                  {skills.map((skill, skillIndex) => (
-                    <li
-                      key={skill}
-                      data-aos="fade-up"
-                      data-aos-delay={300 + categoryIndex * 100 + skillIndex * 50}
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            {showSkillMap && 
+            {!showSkillMap &&
+              Object.entries(skillCategories).map(([category, skills], categoryIndex) => (
+                <div key={category} className="skill-category">
+                  <h4 data-aos="fade-up">{category}</h4>
+                  <ul className="skills-list">
+                    {skills.map((skill, skillIndex) => (
+                      <li
+                        key={skill}
+                        data-aos="fade-up"
+                        data-aos-delay={300 + categoryIndex * 100 + skillIndex * 50}
+                      >
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            {showSkillMap && (
               <div id="skill-mindmap" className="skill-mindmap-band">
                 <h3 className="skill-mindmap-title" data-aos="fade-up">
                   Skill Map
                 </h3>
                 <p className="skill-mindmap-hint" data-aos="fade-up" data-aos-delay="50">
-                  Interactive mindmap — drag to pan, scroll to zoom, click a node to collapse or expand a
-                  branch.
+                  Interactive mindmap — drag to pan, scroll to zoom, click a node to collapse or
+                  expand a branch.
                 </p>
                 <Suspense
                   fallback={
-                    <div className="skill-mindmap skill-mindmap--loading">
-                      Loading skill map…
-                    </div>
+                    <div className="skill-mindmap skill-mindmap--loading">Loading skill map…</div>
                   }
                 >
                   <Mindmap markdown={skillMapMarkdown} />
                 </Suspense>
               </div>
-            }
+            )}
           </div>
         </div>
       </div>
