@@ -2,7 +2,7 @@
 
 Personal portfolio of **Chu Jian Hao**, built with **React 19, TypeScript, and Vite** and deployed to [vernonht.github.io](https://vernonht.github.io/).
 
-The site uses the **Editorial Platform** design system: warm paper background, Fraunces + Space Grotesk + JetBrains Mono typography, vermilion accent, hairline dividers, a product-agnostic architecture blueprint, and a dedicated **AIDLC (AI Development Life Cycle)** section.
+The site uses the **Editorial Platform** design system: warm paper background, Fraunces + Space Grotesk + JetBrains Mono typography, vermilion accent, hairline dividers, a product-agnostic architecture blueprint, and a dedicated **How I Work with AI** section describing how AI tools and agents are used in development.
 
 ## Design Reference
 
@@ -15,16 +15,16 @@ The approved static concept and the full overhaul spec are preserved in the repo
 
 ## Sections
 
-| Section                       | Anchor        | What it shows                                                                                                     |
-| ----------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Hero + Architecture Blueprint | `#hero`       | Positioning, CTAs, product-agnostic architecture blueprint SVG                                                    |
-| Impact Ledger                 | —             | Quantified impact metrics (70% API reduction, 7 teams, dynamic years of experience)                               |
-| Selected Work (Case Studies)  | `#work`       | Filterable case studies with full screenshot gallery lightbox                                                     |
-| AIDLC                         | `#aidlc`      | Two-repo AIDLC architecture diagram (skills, docs, guardrails, Jira/Confluence MCP, human approvals → PR changes) |
-| Labs & Open Source            | `#labs`       | Side projects with verifiable test counts and repo/demo links                                                     |
-| Experience                    | `#experience` | Career ledger (Morningstar, Mindvalley, SOCAR, Jobstore) and APU education                                        |
-| Capabilities                  | `#stack`      | Six-group skills matrix (with link from AIDLC chip to `#aidlc`)                                                   |
-| Contact                       | `#contact`    | Working mailto, copy-email with fallback, and LinkedIn CTA (no placeholder form)                                  |
+| Section                       | Anchor         | What it shows                                                                                                                      |
+| ----------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Hero + Architecture Blueprint | `#hero`        | Positioning, CTAs, product-agnostic architecture blueprint SVG                                                                     |
+| Impact Ledger                 | —              | Quantified impact metrics (70% API reduction, 7 teams, dynamic years of experience)                                                |
+| Selected Work (Case Studies)  | `#work`        | Filterable case studies with full screenshot gallery lightbox                                                                      |
+| How I work with AI            | `#ai-workflow` | Two-repo diagram of working with AI tools and agents (skills, docs, guardrails, Jira/Confluence MCP, human approvals → PR changes) |
+| Labs & Open Source            | `#labs`        | Side projects with verifiable test counts and repo/demo links                                                                      |
+| Experience                    | `#experience`  | Career ledger (Morningstar, Mindvalley, SOCAR, Jobstore) and APU education                                                         |
+| Capabilities                  | `#stack`       | Six-group skills matrix (with link from AI Agent Workflows chip to `#ai-workflow`)                                                 |
+| Contact                       | `#contact`     | Working mailto, copy-email with fallback, and LinkedIn CTA (no placeholder form)                                                   |
 
 ## Tech Stack
 
@@ -51,7 +51,7 @@ src/
 │   ├── header.css                 # Sticky header + accessible mobile menu
 │   ├── hero.css                   # Hero + architecture blueprint + impact ledger
 │   ├── work.css                   # Case studies + lightbox
-│   ├── aidlc.css                  # AIDLC diagram + steps
+│   ├── ai-workflow.css              # AI workflow diagram + steps
 │   ├── labs.css                   # Labs cards
 │   └── experience.css             # Experience, education, skills, contact CTA, footer
 ├── hooks/

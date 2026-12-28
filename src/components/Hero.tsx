@@ -77,8 +77,8 @@ function Hero() {
           </div>
           <div className="portrait-caption mono">
             <span>Fig. 01 — App blueprint</span>
-            <a href="#aidlc" className="caption-link">
-              AIDLC workflow ↓
+            <a href="#ai-workflow" className="caption-link">
+              How I use AI ↓
             </a>
           </div>
         </div>

@@ -181,12 +181,12 @@
     .shot-btn:hover img { transform: scale(1.03); }
     .shot-caption { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 10px; }
 
-    /* AIDLC */
-    .aidlc-intro {
+    /* How I work with AI */
+    .ai-workflow-intro {
       max-width: 780px; font-size: 17px; color: var(--muted); margin: -20px 0 36px; line-height: 1.65;
     }
-    .aidlc-intro strong { color: var(--ink); font-weight: 600; }
-    .aidlc-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .95fr); gap: 36px; align-items: start; }
+    .ai-workflow-intro strong { color: var(--ink); font-weight: 600; }
+    .ai-workflow-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .95fr); gap: 36px; align-items: start; }
     .diagram-card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 22px; min-width: 0; }
     .diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .diagram-scroll svg { display: block; width: 100%; min-width: 620px; height: auto; }
@@ -293,7 +293,7 @@
       .case, .case:nth-child(even) .case-media { grid-template-columns: 1fr; order: initial; }
       .case:nth-child(even) .case-media { order: 0; }
       .labs-grid, .skills-grid { grid-template-columns: 1fr; }
-      .aidlc-layout { grid-template-columns: minmax(0, 1fr); }
+      .ai-workflow-layout { grid-template-columns: minmax(0, 1fr); }
       .swipe-hint { display: block; }
       .xp-row { grid-template-columns: 1fr; gap: 12px; }
       .contact-card { grid-template-columns: 1fr; padding: 40px 28px; }
@@ -320,7 +320,7 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#work">Selected Work</a>
-        <a href="#aidlc">AIDLC</a>
+        <a href="#ai-workflow">AI Workflow</a>
         <a href="#labs">Labs</a>
         <a href="#experience">Experience</a>
         <a href="#stack">Stack</a>
@@ -411,7 +411,7 @@
           </div>
           <div class="portrait-caption mono">
             <span>Fig. 01 — App blueprint</span>
-            <a href="#aidlc" style="color:var(--accent); font-weight:600;">AIDLC workflow ↓</a>
+            <a href="#ai-workflow" style="color:var(--accent); font-weight:600;">How I use AI ↓</a>
           </div>
         </div>
       </div>
@@ -558,29 +558,28 @@
       </div>
     </section>
 
-    <!-- AIDLC -->
-    <section id="aidlc" class="block">
+    <!-- How I work with AI -->
+    <section id="ai-workflow" class="block">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="section-kicker mono">02 / AI Development Life Cycle</div>
-            <h2 class="section-title">AIDLC: two repos, clear guardrails,<br />human-approved PRs.</h2>
+            <div class="section-kicker mono">02 / How I Work with AI</div>
+            <h2 class="section-title">How I work with AI tools<br />&amp; agents in development.</h2>
           </div>
         </div>
 
-        <p class="aidlc-intro">
-          <strong>AIDLC (AI Development Life Cycle)</strong> keeps AI process out of application source code.
-          Skills, docs, guardrails, and MCP connectors live in a <strong>separate AIDLC repository</strong>. From there, the workflow reads the actual code repo and proposes changes back through <strong>Pull Requests</strong> — gated by human approval.
+        <p class="ai-workflow-intro">
+          When working with AI tools and coding agents, I keep prompts, skills, docs, and guardrails in a <strong>separate workflow repository</strong> rather than mixing them into application source code. From there, AI tools read the actual codebase and propose changes as <strong>Pull Requests</strong> — gated by human approval.
         </p>
 
-        <div class="aidlc-layout">
+        <div class="ai-workflow-layout">
           <div class="diagram-card">
             <div class="diagram-scroll">
-              <svg viewBox="0 0 800 376" fill="none" role="img" aria-label="AIDLC architecture diagram: AIDLC repository containing Skills, Docs, Guardrails, Jira MCP and Confluence MCP connectors, reading code from a separate Working Code repository and returning PR changes through a Human Approvals gate">
-                <!-- LEFT: AIDLC Repo -->
+              <svg viewBox="0 0 800 376" fill="none" role="img" aria-label="Diagram of how I work with AI tools and agents: a separate workflow repository containing Skills, Docs, Guardrails, Jira MCP and Confluence MCP connectors, reading code from a Working Code repository and returning PR changes through a Human Approvals gate">
+                <!-- LEFT: Workflow Repo -->
                 <rect x="10" y="20" width="300" height="336" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
                 <text x="28" y="48" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent)">REPO A · GOVERNANCE &amp; SKILLS</text>
-                <text x="28" y="74" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700" fill="var(--ink)">AIDLC Repo</text>
+                <text x="28" y="74" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700" fill="var(--ink)">Workflow Repo</text>
                 <text x="28" y="96" font-family="Space Grotesk, sans-serif" font-size="12" fill="var(--muted)">Separate from application code</text>
 
                 <!-- 3 core asset tiles -->
@@ -617,7 +616,7 @@
 
                 <rect x="518" y="196" width="254" height="54" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
                 <text x="645" y="219" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">Pull Request</text>
-                <text x="645" y="236" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="var(--muted)">Receives AIDLC PR changes</text>
+                <text x="645" y="236" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="var(--muted)">Receives agent PR changes</text>
 
                 <path d="M645 250V273" stroke="var(--accent)" stroke-width="1.8"/>
                 <polygon points="645,280 640.5,272 649.5,272" fill="var(--accent)"/>
@@ -626,13 +625,13 @@
                 <text x="645" y="301" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="600" fill="var(--ink)">CI checks &amp; merge</text>
                 <text x="645" y="318" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="var(--muted)">Tests · lint · review before main</text>
 
-                <!-- MIDDLE LANE: Read path (Code Repo -> AIDLC) -->
+                <!-- MIDDLE LANE: Read path (Code Repo -> Workflow Repo) -->
                 <path d="M498 136H322" stroke="var(--ink)" stroke-width="1.6"/>
                 <polygon points="314,136 322,131.5 322,140.5" fill="var(--ink)"/>
                 <text x="405" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">Reads code</text>
                 <text x="405" y="158" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10.5" fill="var(--muted)">from real repo</text>
 
-                <!-- MIDDLE LANE: Gated PR path (AIDLC -> Human Approvals -> Code Repo) -->
+                <!-- MIDDLE LANE: Gated PR path (Workflow Repo -> Human Approvals -> Code Repo) -->
                 <text x="405" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent)">PR changes</text>
                 <path d="M310 223H330" stroke="var(--accent)" stroke-width="2.2"/>
                 <polygon points="338,223 329,218 329,228" fill="var(--accent)"/>
@@ -656,7 +655,7 @@
                 <div class="step-num">01</div>
                 <div>
                   <h3>Load skills, docs &amp; guardrails</h3>
-                  <p>Agent sessions start inside the AIDLC repo — reusable skills, team documentation, and guardrail rules are versioned in one place.</p>
+                  <p>Agent sessions start in the workflow repo — reusable skills, team documentation, and guardrail rules are versioned in one place.</p>
                 </div>
               </div>
               <div class="step">
@@ -884,7 +883,7 @@
           </div>
           <div class="skill-group">
             <h3>Platform &amp; Delivery</h3>
-            <div class="skill-pills"><span>Storyblok</span><span>Design Systems</span><span>Localization Platforms</span><span>Micro-Frontends</span><a href="#aidlc" style="text-decoration:none; color:inherit;"><span style="border-color:var(--accent); display:inline-block;">AIDLC (AI Development Life Cycle)</span></a></div>
+            <div class="skill-pills"><span>Storyblok</span><span>Design Systems</span><span>Localization Platforms</span><span>Micro-Frontends</span><a href="#ai-workflow" style="text-decoration:none; color:inherit;"><span style="border-color:var(--accent); display:inline-block;">AI Agent Workflows</span></a></div>
           </div>
           <div class="skill-group">
             <h3>Data &amp; Storage</h3>

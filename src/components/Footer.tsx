@@ -14,7 +14,7 @@ function Footer() {
       <div className="wrap footer-inner">
         <span>&copy; {currentYear} Chu Jian Hao · Senior Software Engineer</span>
         <div className="footer-links">
-          <a href="#aidlc">AIDLC</a>
+          <a href="#ai-workflow">AI Workflow</a>
           <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>

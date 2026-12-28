@@ -1,47 +1,46 @@
-import { AIDLC_STEPS } from '../data/portfolio'
+import { AI_WORKFLOW_STEPS } from '../data/portfolio'
 import useSectionAnalytics from '../hooks/useSectionAnalytics'
 import SectionHeading from './SectionHeading'
 import TextParts from './TextParts'
 
-function AIDLC() {
+function AiWorkflow() {
   useSectionAnalytics({
-    sectionName: 'AIDLC',
-    sectionId: 'aidlc',
+    sectionName: 'How I Work with AI',
+    sectionId: 'ai-workflow',
     threshold: 0.2,
   })
 
   return (
-    <section id="aidlc" className="block">
+    <section id="ai-workflow" className="block">
       <div className="wrap">
         <SectionHeading
-          kicker="02 / AI Development Life Cycle"
+          kicker="02 / How I Work with AI"
           title={
             <>
-              AIDLC: two repos, clear guardrails,
+              How I work with AI tools
               <br />
-              human-approved PRs.
+              &amp; agents in development.
             </>
           }
         />
 
-        <p className="aidlc-intro">
-          <strong>AIDLC (AI Development Life Cycle)</strong> keeps AI process out of application
-          source code. Skills, docs, guardrails, and MCP connectors live in a{' '}
-          <strong>separate AIDLC repository</strong>. From there, the workflow reads the actual code
-          repo and proposes changes back through <strong>Pull Requests</strong> — gated by human
-          approval.
+        <p className="ai-workflow-intro">
+          When working with AI tools and coding agents, I keep prompts, skills, docs, and guardrails
+          in a <strong>separate workflow repository</strong> rather than mixing them into
+          application source code. From there, AI tools read the actual codebase and propose changes
+          as <strong>Pull Requests</strong> — gated by human approval.
         </p>
 
-        <div className="aidlc-layout">
+        <div className="ai-workflow-layout">
           <div className="diagram-card">
             <div className="diagram-scroll">
               <svg
                 viewBox="0 0 800 376"
                 fill="none"
                 role="img"
-                aria-label="AIDLC architecture diagram: AIDLC repository containing Skills, Docs, Guardrails, Jira MCP and Confluence MCP connectors, reading code from a separate Working Code repository and returning PR changes through a Human Approvals gate"
+                aria-label="Diagram of how I work with AI tools and agents: a separate workflow repository containing Skills, Docs, Guardrails, Jira MCP and Confluence MCP connectors, reading code from a Working Code repository and returning PR changes through a Human Approvals gate"
               >
-                {/* LEFT: AIDLC Repo */}
+                {/* LEFT: Workflow Repo */}
                 <rect
                   x="10"
                   y="20"
@@ -69,7 +68,7 @@ function AIDLC() {
                   fontWeight="700"
                   fill="var(--color-text)"
                 >
-                  AIDLC Repo
+                  Workflow Repo
                 </text>
                 <text
                   x="28"
@@ -347,7 +346,7 @@ function AIDLC() {
                   fontSize="10"
                   fill="var(--color-text-light)"
                 >
-                  Receives AIDLC PR changes
+                  Receives agent PR changes
                 </text>
 
                 <path d="M645 250V273" stroke="var(--color-accent)" strokeWidth="1.8" />
@@ -384,7 +383,7 @@ function AIDLC() {
                   Tests · lint · review before main
                 </text>
 
-                {/* MIDDLE LANE: Read path (Code Repo -> AIDLC) */}
+                {/* MIDDLE LANE: Read path (Code Repo -> Workflow Repo) */}
                 <path d="M498 136H322" stroke="var(--color-text)" strokeWidth="1.6" />
                 <polygon points="314,136 322,131.5 322,140.5" fill="var(--color-text)" />
                 <text
@@ -409,7 +408,7 @@ function AIDLC() {
                   from real repo
                 </text>
 
-                {/* MIDDLE LANE: Gated PR path (AIDLC -> Human Approvals -> Code Repo) */}
+                {/* MIDDLE LANE: Gated PR path (Workflow Repo -> Human Approvals -> Code Repo) */}
                 <text
                   x="405"
                   y="184"
@@ -455,7 +454,7 @@ function AIDLC() {
 
           <div>
             <div className="steps-list">
-              {AIDLC_STEPS.map((step) => (
+              {AI_WORKFLOW_STEPS.map((step) => (
                 <div className="step" key={step.number}>
                   <div className="step-num">{step.number}</div>
                   <div>
@@ -480,4 +479,4 @@ function AIDLC() {
   )
 }
 
-export default AIDLC
+export default AiWorkflow

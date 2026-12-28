@@ -38,10 +38,10 @@ export const figmaConfig = {
       label: 'React',
       description: 'Accessible screenshot gallery modal',
     },
-    AIDLC: {
-      source: 'src/components/AIDLC.tsx',
+    AiWorkflow: {
+      source: 'src/components/AiWorkflow.tsx',
       label: 'React',
-      description: 'AIDLC two-repo architecture diagram and steps',
+      description: 'AI-assisted development workflow diagram and steps',
     },
     Labs: {
       source: 'src/components/Labs.tsx',

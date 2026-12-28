@@ -1,9 +1,11 @@
 # Spec: Editorial Platform Overhaul — `portfolio-landing-page`
 
-- **Status:** Approved design direction (Concept 01 — Editorial Platform, with AIDLC in its own separate section and a product-agnostic hero blueprint)
+> **Terminology note (updated):** This workflow section is described in plain personal terms — _"How I work with AI tools & agents in development"_ — rather than using a company-specific methodology name or trademarked acronym. All references below use the updated naming (`AiWorkflow`, `#ai-workflow`).
+
+- **Status:** Approved design direction (Concept 01 — Editorial Platform, with a personal AI workflow section and a product-agnostic hero blueprint)
 - **Target repo:** `/Users/jianhao/Code/claude/portfolio-landing-page` (`origin` = `https://github.com/vernonht/vernonht.github.io.git` — this is the **live production repo** for `https://vernonht.github.io/`)
 - **Feature branch:** `feat/editorial-platform-overhaul` (branched from `origin/main`)
-- **Approved source design:** `/Users/jianhao/Code/portfolio-drafts/concept-1-editorial.html` (final state including AIDLC two-repo section and generic blueprint; commit `67c8932` in `portfolio-drafts`)
+- **Approved source design:** `/Users/jianhao/Code/portfolio-drafts/concept-1-editorial.html` (final state including an AI-assisted development workflow section and generic blueprint; commit `67c8932` in `portfolio-drafts`)
 
 ---
 
@@ -11,7 +13,7 @@
 
 ### Goal
 
-Overhaul the React + TypeScript + Vite portfolio into the approved **Editorial Platform** design — warm paper background, Fraunces/Space Grotesk/JetBrains Mono typography, vermilion accent, impact ledger, editorial case studies with screenshot lightbox, standalone **AIDLC** two-repo architecture section, **product-agnostic** hero architecture blueprint, Labs cards, Experience ledger, grouped Skills matrix, and working Contact section — while **saving the approved static design concept and this spec inside the repo** for long-term reference.
+Overhaul the React + TypeScript + Vite portfolio into the approved **Editorial Platform** design — warm paper background, Fraunces/Space Grotesk/JetBrains Mono typography, vermilion accent, impact ledger, editorial case studies with screenshot lightbox, standalone **How I Work with AI** section (personal AI-assisted development workflow), **product-agnostic** hero architecture blueprint, Labs cards, Experience ledger, grouped Skills matrix, and working Contact section — while **saving the approved static design concept and this spec inside the repo** for long-term reference.
 
 ### Non-goals
 
@@ -87,8 +89,8 @@ docs/design/editorial-platform/
 └── screenshots/
     ├── desktop-light-hero.png
     ├── desktop-dark-hero.png
-    ├── desktop-light-aidlc.png
-    ├── desktop-dark-aidlc.png
+    ├── desktop-light-ai-workflow.png
+    ├── desktop-dark-ai-workflow.png
     └── mobile-390-hero.png
 ```
 
@@ -141,14 +143,14 @@ Render in `App.tsx` in this exact order, keeping `GoogleAnalytics` and section v
 | 2     | `Hero` (includes `BlueprintCard`)                                             | `hero`                                                         | `Senior Software Engineer · Malaysia (GMT+8)` + green status dot | `Hero`                                                                     |
 | 3     | `ImpactLedger`                                                                | — (part of hero block or `aria-label="Career impact metrics"`) | 4 metrics: `70%`, `7`, dynamic `{years}+`, `118+`                | —                                                                          |
 | 4     | `CaseStudies` (replaces `Projects.tsx`)                                       | `work`                                                         | `01 / Selected Work`                                             | `Projects` (keep existing GA label or `Case Studies` — use `Case Studies`) |
-| 5     | `AIDLC`                                                                       | `aidlc`                                                        | `02 / AI Development Life Cycle`                                 | `AIDLC`                                                                    |
+| 5     | `AiWorkflow`                                                                  | `ai-workflow`                                                  | `02 / How I Work with AI`                                        | `AiWorkflow`                                                               |
 | 6     | `Labs`                                                                        | `labs`                                                         | `03 / Labs & Open Source`                                        | `Labs`                                                                     |
 | 7     | `Experience` (rewritten, includes Education banner)                           | `experience`                                                   | `04 / Experience`                                                | `Experience`                                                               |
 | 8     | `Skills` (replaces `About.tsx` skills)                                        | `stack`                                                        | `05 / Capabilities`                                              | `Skills`                                                                   |
 | 9     | `ContactCTA` (clean CTA card — replaces commented-out old `Contact.tsx` form) | `contact`                                                      | `06 / Contact`                                                   | `Contact`                                                                  |
-| 10    | `Footer`                                                                      | `footer`                                                       | copyright + social links + `AIDLC` anchor                        | `Contact/Footer`                                                           |
+| 10    | `Footer`                                                                      | `footer`                                                       | copyright + social links + `AI Workflow` anchor                  | `Contact/Footer`                                                           |
 
-Header nav links (desktop): `Selected Work` (`#work`), `AIDLC` (`#aidlc`), `Labs` (`#labs`), `Experience` (`#experience`), `Stack` (`#stack`), `Contact` (`#contact`) — plus theme toggle (`◐` / sun icon SVG) and `Let's talk` (`mailto:vernonht@gmail.com`) pill. All links point to real existing IDs (fixes current site's dead `#contact` link).
+Header nav links (desktop): `Selected Work` (`#work`), `AI Workflow` (`#ai-workflow`), `Labs` (`#labs`), `Experience` (`#experience`), `Stack` (`#stack`), `Contact` (`#contact`) — plus theme toggle (`◐` / sun icon SVG) and `Let's talk` (`mailto:vernonht@gmail.com`) pill. All links point to real existing IDs (fixes current site's dead `#contact` link).
 
 ### 4.4 Hero (`Hero.tsx` + `BlueprintCard.tsx`)
 
@@ -168,7 +170,7 @@ Header nav links (desktop): `Selected Work` (`#work`), `AIDLC` (`#aidlc`), `Labs
     - Backend & data: `API Services` | `Caching` | `Data Stores`
     - Connected by accent vertical stems / bus lines exactly as in the approved `reference-concept.html`.
   - Bottom facts: `Now → Morningstar · Portfolio platforms`, `Before → Mindvalley · SOCAR · Jobstore`, `Degree → Info System Security · APU`.
-  - Caption row: `Fig. 01 — App blueprint` + accent link `AIDLC workflow ↓` → `#aidlc`.
+  - Caption row: `Fig. 01 — App blueprint` + accent link `How I use AI ↓` → `#ai-workflow`.
 
 ### 4.5 Impact Ledger (`ImpactLedger.tsx`)
 
@@ -193,15 +195,15 @@ Header nav links (desktop): `Selected Work` (`#work`), `AIDLC` (`#aidlc`), `Labs
   - `role="dialog"`, `aria-modal="true"`, `aria-label`, Escape to close, ArrowLeft/ArrowRight for gallery navigation (wrap-around), image counter `n / total`, close on backdrop click, body `overflow: hidden` while open (restored on cleanup/unmount), return focus to triggering thumbnail on close.
   - Inline SVG or text buttons for prev/next/close (no Font Awesome dependency).
 
-### 4.7 AIDLC Section (`AIDLC.tsx`) — Kept Separate from App Blueprint
+### 4.7 How I Work with AI Section (`AiWorkflow.tsx`) — Kept Separate from App Blueprint
 
-Exact content from approved `reference-concept.html` (`#aidlc`):
+Exact content from approved `reference-concept.html` (`#ai-workflow`):
 
-- Kicker `02 / AI Development Life Cycle`, H2 `AIDLC: two repos, clear guardrails, human-approved PRs.`
-- Intro paragraph explaining AIDLC lives in a **separate AIDLC repository** and proposes **PR changes** to the working repo gated by human approval.
-- Two-column `.aidlc-layout` (`minmax(0, 1.32fr) minmax(0, .95fr)` — **`minmax(0, ...)` is required** so the `min-width: 620px` SVG scrolls inside its container on mobile rather than causing page-level overflow):
+- Kicker `02 / How I Work with AI`, H2 `How I work with AI tools, clear guardrails, human-approved PRs.`
+- Intro paragraph explaining that AI workflow instructions live in a **separate workflow repository** and proposes **PR changes** to the working repo gated by human approval.
+- Two-column `.ai-workflow-layout` (`minmax(0, 1.32fr) minmax(0, .95fr)` — **`minmax(0, ...)` is required** so the `min-width: 620px` SVG scrolls inside its container on mobile rather than causing page-level overflow):
   - Left **two-repo SVG diagram** (`viewBox="0 0 800 376"` from approved draft, using theme CSS vars so it adapts to dark mode):
-    - Repo A: `AIDLC Repo` with `Skills`, `Docs`, `Guardrails`, `Jira (MCP server)`, `Confluence (MCP server)`, versioned-in-Git strip.
+    - Repo A: `Workflow Repo` with `Skills`, `Docs`, `Guardrails`, `Jira (MCP server)`, `Confluence (MCP server)`, versioned-in-Git strip.
     - Repo B: `Working Code Repo` with `Application source` → `Pull Request` → `CI checks & merge`.
     - Middle lane: `Reads code` arrow from Repo B → Repo A; `PR changes` path from Repo A → **`Human Approvals`** accent gate → `Pull Request` in Repo B.
     - Legend row (Read-only context flow / Gated PR write path / Human sign-off required).
@@ -230,7 +232,7 @@ Exact content from approved `reference-concept.html` (`#aidlc`):
 ### 4.10 Skills (`Skills.tsx`, replaces `About.tsx`)
 
 - 6-group clean tag grid (3 cols desktop → 1 col mobile) — **no markmap mindmap toggle and no animated SVG-border experiment**:
-  - Frontend Architecture, Backend & APIs (includes `Event-Driven (Solace)`), Platform & Delivery (includes `AIDLC (AI Development Life Cycle)` as link to `#aidlc`), Data & Storage, Testing & Quality, CI/CD & Delivery.
+  - Frontend Architecture, Backend & APIs (includes `Event-Driven (Solace)`), Platform & Delivery (includes `AI-assisted development workflow` as link to `#ai-workflow`), Data & Storage, Testing & Quality, CI/CD & Delivery.
 
 ### 4.11 Contact CTA & Footer
 
@@ -259,7 +261,7 @@ src/
 ├── types/
 │   └── portfolio.ts               # Project/CaseStudy, ExperienceItem, LabItem, SkillGroup, StepItem interfaces
 ├── data/
-│   └── portfolio.ts               # SINGLE source of truth for all content (profile, metrics, caseStudies, aidlcSteps, labs, experiences, education, skillGroups, links)
+│   └── portfolio.ts               # SINGLE source of truth for all content (profile, metrics, caseStudies, aiWorkflowSteps, labs, experiences, education, skillGroups, links)
 ├── hooks/
 │   ├── useTheme.ts                # replaces usePalette.ts — light|dark state, <html data-theme>, localStorage('jh-theme')
 │   └── useSectionAnalytics.ts     # KEEP unchanged
@@ -267,14 +269,14 @@ src/
 │   ├── helpers.ts                 # KEEP calculateYearsOfExperience
 │   └── clipboard.ts               # copyText(text) with secure-context + fallback handling
 └── components/
-    ├── Header.tsx                 # rewritten (mobile menu, theme toggle, AIDLC link)
+    ├── Header.tsx                 # rewritten (mobile menu, theme toggle, AI Workflow link)
     ├── Hero.tsx                   # rewritten
     ├── BlueprintCard.tsx          # new (product-agnostic SVG blueprint)
     ├── ImpactLedger.tsx           # new
     ├── SectionHeading.tsx         # new (kicker + title)
     ├── CaseStudies.tsx            # replaces Projects.tsx (or keep filename Projects.tsx exporting CaseStudies — prefer rename for clarity)
     ├── Lightbox.tsx               # new (gallery modal)
-    ├── AIDLC.tsx                  # new
+    ├── AiWorkflow.tsx                  # new
     ├── Labs.tsx                   # new
     ├── Experience.tsx             # rewritten
     ├── Skills.tsx                 # replaces About.tsx
@@ -324,7 +326,7 @@ Each step ends with a passing verification gate and its own focused commit. Do *
 
 - Update `index.html` (title, meta description, monogram favicon, Google Fonts links, pre-paint theme script; remove Font Awesome link; verify no Figma `capture.js`).
 - Rewrite `src/index.css` into editorial base/tokens (and section styles stubs as needed); create `src/types/portfolio.ts`, `src/data/portfolio.ts` (complete real content), `src/hooks/useTheme.ts`, `src/utils/clipboard.ts`.
-- Port `Header.tsx` (theme toggle via `useTheme`, mobile menu, AIDLC link) and temporarily remove `usePalette` prop usage from `App.tsx`.
+- Port `Header.tsx` (theme toggle via `useTheme`, mobile menu, AI Workflow link) and temporarily remove `usePalette` prop usage from `App.tsx`.
 - Keep remaining legacy sections compiling by providing temporary `--color-primary` aliases or deferring `App.tsx` full rewiring to Steps 3–5 with per-step build checks (delete `Masonry.tsx` / `About.tsx` only when unhooked from `App.tsx`).
 - **Gate:** `npm run build` (`tsc` + Vite), `npm run lint`, `npm run format:check` pass. Commit `usePalette.ts` removal once nothing imports it.
 
@@ -336,15 +338,15 @@ Each step ends with a passing verification gate and its own focused commit. Do *
 - Wire `useSectionAnalytics` for `hero` (`Hero`) and `work` (`Case Studies`).
 - **Gate:** `npm run build`, `npm run lint`, `npm run format:check` pass; smoke check header mobile menu, theme toggle persistence, case-study filter, and gallery lightbox in browser.
 
-### Step 4 — AIDLC & Labs sections (`feat(aidlc): add separate AIDLC architecture section and labs`)
+### Step 4 — AI Workflow & Labs sections (`feat(workflow): add AI workflow section and labs`)
 
-- Build `AIDLC.tsx` (with inline two-repo SVG using theme CSS vars, `minmax(0, ...)` layout, `overflow-x` wrapper, legend, 4 steps, callout) and `Labs.tsx` (4 cards with inline SVG illustrations + real repo/demo links).
-- Wire `useSectionAnalytics` (`aidlc` → `AIDLC`, `labs` → `Labs`). Add these sections to `App.tsx` in §4.3 order. Remove `Masonry.tsx` once unhooked from `App.tsx`.
+- Build `AiWorkflow.tsx` (with inline two-repo SVG using theme CSS vars, `minmax(0, ...)` layout, `overflow-x` wrapper, legend, 4 steps, callout) and `Labs.tsx` (4 cards with inline SVG illustrations + real repo/demo links).
+- Wire `useSectionAnalytics` (`ai-workflow` → `How I Work with AI`, `labs` → `Labs`). Add these sections to `App.tsx` in §4.3 order. Remove `Masonry.tsx` once unhooked from `App.tsx`.
 - **Gate:** build/lint/format pass; verify light & dark SVG legibility, mobile horizontal swipe inside card with `document.documentElement.scrollWidth === window.innerWidth` at 390px viewport.
 
 ### Step 5 — Experience, Skills, Contact, cleanup, CI fix & docs (`feat(overhaul): complete editorial sections, clean legacy deps and docs`)
 
-- Rewrite `Experience.tsx` (ledger + Education banner), create `Skills.tsx` (replacing `About.tsx`; AIDLC chip links to `#aidlc`), create `ContactCTA.tsx` (`id="contact"` with working mailto + copy email; **do not** use old Google Sheets placeholder form), rewrite `Footer.tsx`.
+- Rewrite `Experience.tsx` (ledger + Education banner), create `Skills.tsx` (replacing `About.tsx`; `AI Agent Workflows` chip links to `#ai-workflow`), create `ContactCTA.tsx` (`id="contact"` with working mailto + copy email; **do not** use old Google Sheets placeholder form), rewrite `Footer.tsx`.
 - Update `App.tsx` to final §4.3 composition; remove unused `About.tsx` and old `Contact.tsx`.
 - Uninstall legacy deps: `npm uninstall aos markmap-lib markmap-view` and `npm uninstall -D @types/aos`; delete `usePalette.ts` if still present; grep `src` for `aos`, `markmap`, `data-aos`, `usePalette` (expect zero matches).
 - **Fix `.github/workflows/test-deploy.yml`:** replace `npm run prettier` with `npm run format:check`.
@@ -354,7 +356,7 @@ Each step ends with a passing verification gate and its own focused commit. Do *
   2. `npm run format:check`
   3. `npm run build` (compare `dist/assets` JS size against pre-overhaul build — expect meaningful reduction from dropping markmap/d3 & AOS)
   4. `npm run preview` + headless Chrome/Playwright checks at 1440px, 768px, and 390px:
-     - Visual parity vs `docs/design/editorial-platform/screenshots/` (hero light/dark, AIDLC light/dark).
+     - Visual parity vs `docs/design/editorial-platform/screenshots/` (hero light/dark, AI Workflow light/dark).
      - All nav links scroll to existing IDs below sticky header.
      - Lightbox opens, cycles all screenshots (5 Oviato, 4 Jurifyte, 4 Cerah), Esc/Arrow keys work, focus returns to trigger, scroll lock releases.
      - Theme toggles and persists across reload with no flash of wrong theme.

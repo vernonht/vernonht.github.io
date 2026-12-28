@@ -24,7 +24,7 @@ export const PROFILE = {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Selected Work', href: '#work' },
-  { label: 'AIDLC', href: '#aidlc' },
+  { label: 'AI Workflow', href: '#ai-workflow' },
   { label: 'Labs', href: '#labs' },
   { label: 'Experience', href: '#experience' },
   { label: 'Stack', href: '#stack' },
@@ -138,13 +138,13 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ]
 
-export const AIDLC_STEPS: StepItem[] = [
+export const AI_WORKFLOW_STEPS: StepItem[] = [
   {
     number: '01',
     title: 'Load skills, docs & guardrails',
     body: [
       {
-        text: 'Agent sessions start inside the AIDLC repo — reusable skills, team documentation, and guardrail rules are versioned in one place.',
+        text: 'Agent sessions start in the workflow repo — reusable skills, team documentation, and guardrail rules are versioned in one place.',
       },
     ],
   },
@@ -377,7 +377,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { label: 'Design Systems' },
       { label: 'Localization Platforms' },
       { label: 'Micro-Frontends' },
-      { label: 'AIDLC (AI Development Life Cycle)', href: '#aidlc' },
+      { label: 'AI Agent Workflows', href: '#ai-workflow' },
     ],
   },
   {

@@ -1,4 +1,4 @@
-import AIDLC from './components/AIDLC'
+import AiWorkflow from './components/AiWorkflow'
 import CaseStudies from './components/CaseStudies'
 import ContactCTA from './components/ContactCTA'
 import Experience from './components/Experience'
@@ -19,7 +19,7 @@ function App() {
         <Hero />
         <ImpactLedger />
         <CaseStudies />
-        <AIDLC />
+        <AiWorkflow />
         <Labs />
         <Experience />
         <Skills />

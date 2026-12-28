@@ -98,13 +98,13 @@ Content is centralized in `src/data/portfolio.ts` with types in `src/types/portf
 Two inline SVG diagrams are part of the design system:
 
 - **`BlueprintCard`** (hero, product-agnostic): `Web Apps` / `Micro-Frontends` / `Mobile Web` → `Design Systems · CMS · Service Layer` → `Synchronous APIs` / `Event-Driven Architecture` → `API Services` / `Caching` / `Data Stores`. Never put framework or vendor names in this diagram.
-- **`AIDLC` diagram** (AIDLC section): two repo boxes (`AIDLC Repo` and `Working Code Repo`) with a read-only arrow from code repo to AIDLC and a gated PR write path through `Human Approvals`.
+- **`AI workflow` diagram** (AI workflow section): two repo boxes (`Workflow Repo` and `Working Code Repo`) with a read-only arrow from code repo to the workflow repo and a gated PR write path through `Human Approvals`.
 
 Rules for both:
 
 1. Use CSS variables for fills/strokes (`var(--color-bg)`, `var(--color-surface)`, `var(--color-text)`, `var(--color-text-light)`, `var(--color-border-strong)`, `var(--color-accent)`, `var(--color-accent-soft)`) so diagrams adapt to dark mode automatically.
 2. Keep font families explicit inside SVG (`JetBrains Mono, monospace` or `Space Grotesk, sans-serif`) and verify every label fits inside its box (only lane captions between boxes sit outside rects).
-3. The AIDLC diagram lives inside `.diagram-scroll` (`overflow-x: auto`) with `min-width: 620px` on the SVG and a mobile swipe hint so text never shrinks to illegible sizes on phones.
+3. The AI workflow diagram lives inside `.diagram-scroll` (`overflow-x: auto`) with `min-width: 620px` on the SVG and a mobile swipe hint so text never shrinks to illegible sizes on phones.
 
 ---
 
