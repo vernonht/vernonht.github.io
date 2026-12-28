@@ -1,424 +1,113 @@
-# Figma MCP Design System Rules
+# Editorial Platform Design System
 
-This document defines design system rules and integration guidelines for syncing Figma designs with the portfolio landing page codebase using Model Context Protocol (MCP).
-
----
-
-## 1. Design Token Definitions
-
-### Color Palette
-
-All colors are defined as CSS custom properties in `src/index.css`:
-
-#### Light Theme
-
-```css
---color-primary: #780000; /* Dark red - primary action color */
---color-primary-dark: #4b0000; /* Darker red - hover states */
---color-text: #1f2937; /* Dark gray - primary text */
---color-text-light: #6b7280; /* Medium gray - secondary text */
---color-bg: #ffffff; /* White - background */
---color-bg-alt: #f9fafb; /* Light gray - alternate backgrounds */
---color-border: #e5e7eb; /* Light border color */
-```
-
-#### Dark Theme
-
-```css
---color-primary: #c1121f; /* Bright red - primary action */
---color-primary-dark: #780000; /* Dark red - hover states */
---color-text: #f9fafb; /* Off-white - primary text */
---color-text-light: #9ca3af; /* Light gray - secondary text */
---color-bg: #111827; /* Dark background */
---color-bg-alt: #1f2937; /* Darker gray - alternate backgrounds */
---color-border: #374151; /* Dark border color */
-```
-
-#### Usage in Figma
-
-- Map all design colors to these CSS variables
-- Use light theme colors as default in Figma mockups
-- Indicate dark theme variants for key components
-- Document color contrast ratios for accessibility (WCAG AA minimum: 4.5:1)
-
-### Typography
-
-**Font Family**: System stack (Segoe UI, Roboto, Ubuntu fallbacks)
-
-```css
-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-```
-
-**Default Line Height**: `1.6`
-
-**Heading Styles** (from CSS):
-
-- `h1`: Default font size from CSS (scales with `.hero h1`)
-- `h2`: Section titles
-- `h3`: Subsection titles
-- `p`: Body text with `line-height: 1.6`
-
-### Spacing Scale
-
-Spacing follows an 8px base unit (0.5rem):
-
-- `0.25rem` (4px) - Extra small gaps
-- `0.5rem` (8px) - Small gaps
-- `0.75rem` (12px) - Medium gaps
-- `1rem` (16px) - Standard gaps
-- `1.5rem` (24px) - Large gaps
-- `2rem` (32px) - Extra large gaps
+This document defines the design tokens, typography, layout rules, and component conventions for Chu Jian Hao's portfolio. It supersedes earlier palette/theme presets (`forest`, `blush`, `cobalt`) and AOS-based styling.
 
 ---
 
-## 2. Component Library
+## 1. Design Principles
 
-### Component Structure
-
-Components are located in `src/components/`:
-
-```
-src/components/
-├── About.tsx        # About section with skills
-├── Contact.tsx      # Contact form component
-├── Experience.tsx   # Experience/timeline section
-├── Footer.tsx       # Footer with links
-├── Header.tsx       # Navigation header
-├── Hero.tsx         # Hero section with intro
-├── Masonry.tsx      # Masonry grid layout
-└── Projects.tsx     # Project cards showcase
-```
-
-### Component Patterns
-
-#### Pattern 1: Page Sections
-
-All major sections follow this structure:
-
-```tsx
-function SectionName() {
-  return (
-    <section className="section-name">
-      <div className="container">{/* Content */}</div>
-    </section>
-  )
-}
-```
-
-#### Pattern 2: Animation Integration
-
-Components use the `useScrollFrame` hook for scroll-triggered animations:
-
-```tsx
-import { useScrollFrame } from '../hooks/useScrollFrame'
-
-const { frame, fps, ref } = useScrollFrame({ totalFrames: 120 })
-// Use frame for animation calculations
-```
-
-#### Pattern 3: CSS Class Naming
-
-BEM-inspired naming with section prefixes:
-
-- `.header`, `.header .logo`, `.header-mobile-controls`
-- `.hero`, `.hero h1`, `.cta-buttons`
-- `.about`, `.skill-categories`
-- `.projects`, `.project-card`
-
-### Reusable UI Elements
-
-#### Buttons
-
-```css
-.btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-weight: 500;
-}
-
-.btn-primary {
-  background: var(--color-primary);
-  color: white;
-}
-```
-
-#### Grid Utils
-
-- `.container`: Max-width 1100px, centered, padding 1.5rem sides
-- Flexbox for layouts throughout
+1. **Editorial clarity over decoration** — generous whitespace, hairline rules (`1px solid var(--color-border)`), and typographic hierarchy instead of heavy shadows or gradients.
+2. **Warm paper, not pure white** — light theme is warm paper (`#F6F4EE`) with ink text (`#181715`); dark theme is warm charcoal (`#161513`) with warm off-white text (`#F1EFE8`).
+3. **Architecture before frameworks** — the hero blueprint shows generic architectural concepts (patterns, protocols, data flows), while specific frameworks and tools belong in Skills and Experience.
+4. **Verifiable content** — metrics and case studies come from real projects (`src/data/portfolio.ts`).
 
 ---
 
-## 3. Frameworks & Libraries
+## 2. Color Tokens
 
-### Core Stack
+Tokens live in `src/styles/tokens.css` and switch via `data-theme` on `<html>`:
 
-- **Framework**: React 19.2.4
-- **Language**: TypeScript 5.5.3
-- **Build Tool**: Vite 7.3.1
-- **Module**: ESM (type: "module" in package.json)
+| CSS Variable            | Light     | Dark      | Usage                                                   |
+| ----------------------- | --------- | --------- | ------------------------------------------------------- |
+| `--color-bg`            | `#F6F4EE` | `#161513` | Page background                                         |
+| `--color-surface`       | `#FCFBF8` | `#1E1D1A` | Cards, diagram boxes                                    |
+| `--color-text`          | `#181715` | `#F1EFE8` | Primary text (high contrast, WCAG AAA on `--color-bg`)  |
+| `--color-text-light`    | `#615D55` | `#A8A296` | Secondary text, captions (AA+ contrast on `--color-bg`) |
+| `--color-border`        | `#DCD8CD` | `#33312C` | Hairline dividers                                       |
+| `--color-border-strong` | `#B9B3A4` | `#4D4A42` | Card/tag borders                                        |
+| `--color-accent`        | `#D94F2B` | `#F0714C` | Vermilion accent — kickers, CTAs, highlighted borders   |
+| `--color-accent-soft`   | `#F8E3DA` | `#3A221B` | Tech tag fill, blueprint spine band                     |
+| `--color-sage`          | `#DCE5DA` | `#253028` | Stamp badge, SVG state fills                            |
+| `--color-on-accent`     | `#FFFFFF` | `#FFFFFF` | Text/icons placed on `--color-accent` fills             |
 
-### Animation Libraries
+**Contrast rule:** `--color-accent` is intended for large display text (kickers/labels at semibold/mono), borders, icons, and buttons — use `--color-text` for body copy. Primary buttons use inverted ink (`background: var(--color-text); color: var(--color-bg)`); accent buttons use `background: var(--color-accent); color: #FFFFFF`.
 
-- **AOS** (^2.3.4): Scroll trigger animations via `data-aos` attributes
-- **Custom Hook**: `useScrollFrame` - Custom scroll-based animation driver
+### Theme Switching
 
-### Styling Approach
-
-- **CSS**: Vanilla CSS with custom properties (CSS variables)
-- **Methodology**: BEM-inspired class naming
-- **Philosophy**: No CSS-in-JS, single source of truth in `src/index.css`
-- **Theme**: CSS custom properties for light/dark mode support
-
-### Relevant Dependencies
-
-```json
-{
-  "aos": "^2.3.4",
-  "react": "^19.2.4",
-  "react-dom": "^19.2.4"
-}
-```
+- Light is the default signature theme.
+- `index.html` contains a tiny inline pre-paint script reading `localStorage.getItem('jh-theme')` and setting `<html data-theme>` before first paint (prevents flash of wrong theme).
+- `src/hooks/useTheme.ts` manages runtime state and persists to `localStorage`.
 
 ---
 
-## 4. Asset Management
+## 3. Typography
 
-### Image Storage
+Fonts are loaded via Google Fonts in `index.html` with local system fallbacks (works offline and in `file://`):
 
-- **Public images**: `public/images/external-logo/`
-- **Naming convention**: Lowercase, dash-separated (e.g., `oviato.jpg`, `jurifytepro.webp`)
-- **Formats**: JPG, WebP, SVG supported
-- **Reference in code**: Relative paths from public root
-  ```tsx
-  imageUrl: '/images/external-logo/oviato.jpg'
-  ```
+| Role                | Family                        | Weights                         | Usage                                                    |
+| ------------------- | ----------------------------- | ------------------------------- | -------------------------------------------------------- |
+| Display / editorial | `'Fraunces', Georgia, serif`  | 400, 500, 600 (normal + italic) | H1, H2 section titles, case study titles, metric numbers |
+| Body / UI           | `'Space Grotesk', sans-serif` | 400–700                         | Body copy, nav, cards, buttons                           |
+| Mono / labels       | `'JetBrains Mono', monospace` | 400–600                         | Section kickers (`.mono`), tags, captions, table labels  |
 
-### Asset Optimization
+### Scale & Rules
 
-- WebP format preferred for modern browsers
-- Images lazy-loaded in `Projects` section
-- SVG icons from Font Awesome 6.5.1
-
-### Icon System
-
-- **Icon Library**: Font Awesome 6.5.1 (via CDN in `index.html`)
-- **Usage**: `<i className="fas fa-icon-name"></i>`
-- **Import**: Link to CDNJS in head
+- H1: `clamp(44px, 6.2vw, 78px)`, `line-height: 1.04`, `letter-spacing: -0.03em`, weight 500. Accent phrase uses `<em>` (italic + `var(--color-accent)`).
+- Section H2 (`.section-title`): `clamp(32px, 4vw, 46px)`, `line-height: 1.12`, weight 500.
+- Kickers: uppercase JetBrains Mono, `font-size: 12px`, `letter-spacing: 0.06em`, colored `var(--color-accent)` with numbering like `01 / Selected Work`.
 
 ---
 
-## 5. Responsive Design
+## 4. Layout, Spacing & Shape
 
-### Breakpoints
-
-Mobile-first approach with breakpoints defined in `src/index.css`:
-
-```css
-/* Mobile: 0px - 767px */
-/* Tablet: 768px - 1023px */
-/* Desktop: 1024px+ */
-```
-
-Key breakpoints:
-
-- **768px**: Tablet and header responsive adjustments
-- **1024px**: Full desktop layout
-- **1100px**: Container max-width
-
-### Responsive Patterns
-
-```css
-@media (max-width: 768px) {
-  .nav {
-    gap: 1rem;
-  } /* Reduced gap on mobile */
-  .header-mobile-controls {
-    display: flex;
-  } /* Show mobile menu */
-}
-```
+- Container: `.wrap` — `max-width: 1180px`, horizontal padding `32px` (`20px` under `560px`).
+- Section rhythm: `88px` vertical padding (`section.block`), separated by `1px` `--color-border` bottom borders.
+- Sticky header: height `72px`. All anchored sections use `section[id] { scroll-margin-top: 72px; }` so anchor jumps never land behind the header.
+- Grid rule: **always use `minmax(0, ...)` for fractional grid columns** (e.g. `minmax(0, 1.32fr)`) and `min-width: 0` on cards containing scrollable SVGs — prevents inner content from forcing page-level horizontal overflow on mobile.
+- Border radius: `4px–6px` for cards/tags/frames; `999px` for pill buttons, filter chips, and badges.
 
 ---
 
-## 6. Project Structure
+## 5. Components & Conventions
 
-```
-portfolio-landing-page/
-├── public/
-│   └── images/external-logo/     # Project logos
-├── src/
-│   ├── components/               # React components
-│   │   ├── animated/             # Animation wrapper
-│   │   ├── GoogleAnalytics.tsx   # Google Analytics initialization
-│   │   └── [section-components]
-│   ├── hooks/
-│   │   └── useScrollFrame.ts     # Scroll animation hook
-│   ├── utils/
-│   │   └── helpers.ts            # Utility functions
-│   ├── App.tsx                   # Root component
-│   ├── index.css                 # Global styles
-│   └── main.tsx                  # Entry point
-├── index.html                    # HTML template
-├── vite.config.ts                # Vite config
-└── tsconfig.json                 # TypeScript config
-```
+Content is centralized in `src/data/portfolio.ts` with types in `src/types/portfolio.ts` — update copy, links, and tags there rather than hardcoding inside components.
 
----
+### Interactive Patterns
 
-## 7. Figma to Code Mapping Guidelines
+- **Filter chips (`CaseStudies`):** buttons with `aria-pressed` and `.chip.active` state. Filter by category IDs (`all`, `frontend`, `cms`, `fullstack`).
+- **Lightbox gallery (`Lightbox`):**
+  - Mounted conditionally so state resets on each open.
+  - `role="dialog"`, `aria-modal="true"`, `aria-label`.
+  - `Escape` closes; `ArrowLeft`/`ArrowRight` cycle with wrap-around.
+  - Focus moves to Close on mount, is trapped inside dialog on `Tab`, and returns to the triggering element on unmount.
+  - Locks `document.body.style.overflow` while open and restores it on cleanup.
+- **Mobile menu (`Header`):**
+  - Hamburger button shown at `≤920px` with `aria-expanded` and `aria-controls="mobile-nav"`.
+  - Closes on link click, `Escape`, and resize above `920px`.
+- **Copy email (`ContactCTA`):** uses `src/utils/clipboard.ts` (Clipboard API with `execCommand` fallback) and shows `Copied ✓` feedback for 2 seconds.
 
-### Adding Code Connect Mappings
+### Motion & Accessibility
 
-When creating new components in Figma:
-
-1. **Component Naming** in Figma should match React component names
-   - `Header` → `src/components/Header.tsx`
-   - `ProjectCard` → `src/components/Projects.tsx` (subcomponent)
-
-2. **Create Code Connect Link**
-
-   ```javascript
-   // Map Figma node to code component
-   source: 'src/components/ComponentName.tsx'
-   componentName: 'ComponentName'
-   label: 'React'
-   ```
-
-3. **Document Prop Patterns**
-
-- Pass component props that map to CSS classes, content variants, or AOS attributes
-
-### Design Pattern Rules
-
-- **Sections**: Use full-width `.section-name` class
-- **Containers**: Wrap content in `.container` for max-width
-- **Animations**: Use `data-aos` attributes or `useScrollFrame` hook
-- **Buttons**: Apply `.btn` base + `.btn-primary` or `.btn-secondary`
-- **Colors**: Always reference CSS variables, never hardcode hex
-
-### Documentation in Figma
-
-For each component, document:
-
-- Default state
-- Hover/active states
-- Dark theme variant
-- Mobile responsive behavior
-- Animation triggers and timing
+- No AOS or scroll-jacking animations. Use subtle CSS transitions (`0.15s–0.25s`).
+- `@media (prefers-reduced-motion: reduce)` disables smooth scroll and transitions.
 
 ---
 
-## 8. Animation Guidelines
+## 6. SVG Diagram Rules
 
-### Scroll-Triggered Animations
+Two inline SVG diagrams are part of the design system:
 
-#### Method 1: useScrollFrame Hook
+- **`BlueprintCard`** (hero, product-agnostic): `Web Apps` / `Micro-Frontends` / `Mobile Web` → `Design Systems · CMS · Service Layer` → `Synchronous APIs` / `Event-Driven Architecture` → `API Services` / `Caching` / `Data Stores`. Never put framework or vendor names in this diagram.
+- **`AIDLC` diagram** (AIDLC section): two repo boxes (`AIDLC Repo` and `Working Code Repo`) with a read-only arrow from code repo to AIDLC and a gated PR write path through `Human Approvals`.
 
-```tsx
-const { frame, fps, ref } = useScrollFrame({ totalFrames: 120 })
-const springValue = spring({ frame, fps, config: { damping: 20, stiffness: 50 } })
-```
+Rules for both:
 
-**Config options**:
-
-- `smooth`: damping: 20, stiffness: 50, mass: 1
-- `snappy`: damping: 15, stiffness: 100
-
-#### Method 2: AOS (Animate On Scroll)
-
-```tsx
-<h1 data-aos="fade-up" data-aos-delay="700">
-  Title
-</h1>
-```
-
-**Available animations**: `fade-up`, `fade-in`, `slide-left`, `slide-right`, `zoom`, etc.
-
-**AOS Config** (in `App.tsx`):
-
-```javascript
-AOS.init({
-  duration: 800,
-  easing: 'ease-in-out',
-  once: false,
-  offset: 50,
-})
-```
-
-### Google Analytics Integration
-
-Analytics is initialized via `src/components/GoogleAnalytics.tsx` and mounted in `App.tsx`.
-
-- Measurement ID is defined inside the component
-- gtag script is loaded once and configured on app mount
+1. Use CSS variables for fills/strokes (`var(--color-bg)`, `var(--color-surface)`, `var(--color-text)`, `var(--color-text-light)`, `var(--color-border-strong)`, `var(--color-accent)`, `var(--color-accent-soft)`) so diagrams adapt to dark mode automatically.
+2. Keep font families explicit inside SVG (`JetBrains Mono, monospace` or `Space Grotesk, sans-serif`) and verify every label fits inside its box (only lane captions between boxes sit outside rects).
+3. The AIDLC diagram lives inside `.diagram-scroll` (`overflow-x: auto`) with `min-width: 620px` on the SVG and a mobile swipe hint so text never shrinks to illegible sizes on phones.
 
 ---
 
-## 9. Accessibility Considerations
+## 7. Figma Notes
 
-- **Color Contrast**: Maintain WCAG AA (4.5:1 for text)
-- **Semantic HTML**: Use proper heading hierarchy (h1 > h2 > h3)
-- **ARIA Labels**: Add for icon buttons and navigation
-- **Focus States**: All interactive elements have visible focus indicators
-- **Responsive Text**: Ensure readability on mobile (min 16px base font)
-
----
-
-## 10. Performance Optimization
-
-- **Code Splitting**: Components loaded via React
-- **Image Optimization**: WebP format, lazy loading
-- **CSS Efficiency**: Single CSS file with custom properties
-- **Animation Performance**: GPU-accelerated transforms (`transform`, `opacity`)
-- **Bundle Size**: Minimal dependencies (AOS for scroll-triggered animations)
-
----
-
-## 11. Version Control
-
-- **Current React**: 19.2.4 (with React 19-compatible types)
-- **Node**: Requires 20.19+ or 22.12+
-- **Build Output**: `dist/` directory
-- **Source Maps**: Generated for development debugging
-
----
-
-## 12. Design Decisions
-
-1. **CSS-First Approach**: Vanilla CSS preferred over CSS-in-JS for:
-   - Simpler maintenance
-   - Better performance
-   - Easier Figma mapping
-2. **Scroll-Driven Animations**: Custom `useScrollFrame` enables:
-   - Synchronization with user scroll
-
-- Progress-based in-view behavior
-- Independent from AOS library
-
-3. **Dual Animation Systems**:
-
-- `AOS` for declarative section and element entrance animations
-- `useScrollFrame` for custom scroll-state logic when needed
-
-4. **Theme System**: CSS variables allow:
-   - Zero JavaScript overhead
-   - Instant theme switching
-   - Figma design synchronization
-
----
-
-## Contributing to Figma Design System
-
-1. **Always sync component naming** between Figma and code
-2. **Update CSS variables first** before changing design tokens
-3. **Test animations** in both light and dark themes
-4. **Document responsive behavior** for all components
-5. **Maintain Code Connect links** when components change
-
----
-
-Generated: March 24, 2026
+`config/figma.config.ts` maps Figma components to the React components above. See `FIGMA_INTEGRATION.md` for workflow notes — never commit the Figma HTML capture script into `index.html`.

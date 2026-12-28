@@ -1,182 +1,90 @@
-# Portfolio Landing Page
+# Chu Jian Hao — Portfolio (Editorial Platform)
 
-A modern, animated portfolio landing page built with React, TypeScript, and Vite. Features scroll-based animations powered by AOS and a responsive design showcasing professional experience and projects.
+Personal portfolio of **Chu Jian Hao**, built with **React 19, TypeScript, and Vite** and deployed to [vernonht.github.io](https://vernonht.github.io/).
 
-## Features
+The site uses the **Editorial Platform** design system: warm paper background, Fraunces + Space Grotesk + JetBrains Mono typography, vermilion accent, hairline dividers, a product-agnostic architecture blueprint, and a dedicated **AIDLC (AI Development Life Cycle)** section.
 
-- **Smooth Scroll Animations** - Scroll-triggered animations using AOS (`data-aos`) for engaging visual transitions
-- **Responsive Design** - Fully responsive layout that works across all device sizes
-- **Dynamic Experience Calculation** - Automatically calculates years of experience from a start date
-- **Interactive Skill Mindmap** - Skills visualized as an interactive mindmap (markmap.js.org) generated from the `skillCategories` data, with drag/zoom/collapse controls
-- **Component-Based Architecture** - Modular React components for easy maintenance and updates
-- **TypeScript Support** - Full type safety across the codebase
-- **Modern Tech Stack** - Built with latest versions of React, Vite, and related tools
+## Design Reference
+
+The approved static concept and the full overhaul spec are preserved in the repo:
+
+- `docs/design/editorial-platform/SPEC.md` — design specification and implementation plan
+- `docs/design/editorial-platform/reference-concept.html` — verbatim approved static HTML reference
+- `docs/design/editorial-platform/screenshots/` — light/dark desktop and mobile reference renders
+- `DESIGN_SYSTEM.md` — tokens, typography, and component conventions
+
+## Sections
+
+| Section                       | Anchor        | What it shows                                                                                                     |
+| ----------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Hero + Architecture Blueprint | `#hero`       | Positioning, CTAs, product-agnostic architecture blueprint SVG                                                    |
+| Impact Ledger                 | —             | Quantified impact metrics (70% API reduction, 7 teams, dynamic years of experience)                               |
+| Selected Work (Case Studies)  | `#work`       | Filterable case studies with full screenshot gallery lightbox                                                     |
+| AIDLC                         | `#aidlc`      | Two-repo AIDLC architecture diagram (skills, docs, guardrails, Jira/Confluence MCP, human approvals → PR changes) |
+| Labs & Open Source            | `#labs`       | Side projects with verifiable test counts and repo/demo links                                                     |
+| Experience                    | `#experience` | Career ledger (Morningstar, Mindvalley, SOCAR, Jobstore) and APU education                                        |
+| Capabilities                  | `#stack`      | Six-group skills matrix (with link from AIDLC chip to `#aidlc`)                                                   |
+| Contact                       | `#contact`    | Working mailto, copy-email with fallback, and LinkedIn CTA (no placeholder form)                                  |
+
+## Tech Stack
+
+- **React 19** + **TypeScript 5.5** (`strict` mode)
+- **Vite 8** for bundling and dev server
+- **CSS custom properties** (`src/styles/tokens.css`) with `data-theme="light" | "dark"` — light is the default signature theme, persisted in `localStorage` under `jh-theme` with a pre-paint script to avoid theme flash
+- **react-ga4** (`GoogleAnalytics.tsx` + `useSectionAnalytics.ts`) for pageview and `section_view` tracking
+- **Inline SVG** for icons and diagrams (no icon-font or CSS framework dependency)
 
 ## Project Structure
 
 ```
 src/
-├── components/
-│   ├── About.tsx                   # About section
-│   ├── Mindmap.tsx                 # Interactive skill mindmap (markmap.js.org)
-│   ├── Contact.tsx                 # Contact section
-│   ├── Experience.tsx              # Experience/timeline section
-│   ├── Footer.tsx                  # Footer
-│   ├── Header.tsx                  # Navigation header
-│   ├── Hero.tsx                    # Hero/landing section
-│   ├── Masonry.tsx                 # Highlights/masonry grid
-│   └── Projects.tsx                # Projects showcase
+├── App.tsx                        # Section composition + GoogleAnalytics
+├── main.tsx                       # Entry point
+├── index.css                      # CSS entry importing src/styles/*.css partials
+├── data/
+│   └── portfolio.ts               # Single source of truth for content (edit copy/links here)
+├── types/
+│   └── portfolio.ts               # Content TypeScript interfaces
+├── styles/
+│   ├── tokens.css                 # Light/dark design tokens
+│   ├── base.css                   # Reset, typography, buttons, chips, tags, shared section rules
+│   ├── header.css                 # Sticky header + accessible mobile menu
+│   ├── hero.css                   # Hero + architecture blueprint + impact ledger
+│   ├── work.css                   # Case studies + lightbox
+│   ├── aidlc.css                  # AIDLC diagram + steps
+│   ├── labs.css                   # Labs cards
+│   └── experience.css             # Experience, education, skills, contact CTA, footer
 ├── hooks/
-│   └── useScrollFrame.ts           # Custom hook for scroll-based animations
+│   ├── useTheme.ts                # Light/dark theme state and persistence
+│   └── useSectionAnalytics.ts     # IntersectionObserver section_view analytics
 ├── utils/
-│   └── helper.ts                   # Helpers
-├── App.tsx                         # Main app component
-├── index.css                       # Global styles
-└── main.tsx                        # React DOM entry point
-public/
-└── images/                         # Static images folder
+│   ├── helpers.ts                 # calculateYearsOfExperience
+│   └── clipboard.ts               # Clipboard copy with non-secure-context fallback
+└── components/                    # Section components + BlueprintCard, Lightbox, SectionHeading, TextParts
 ```
-
-## Tech Stack
-
-- **React 19.2** - UI framework
-- **TypeScript 5.5** - Type-safe JavaScript
-- **Vite 7.3** - Next-generation frontend toolkit
-- **AOS 2.3** - Animate On Scroll library
-- **markmap 0.18** - `markmap-lib` / `markmap-view` for the interactive skill mindmap
-- **CSS3** - Modern styling with animations and transitions
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 16.x or higher
-- npm or yarn
-
-### Installation
-
-1. Clone the repository
-
-   ```bash
-   git clone <repository-url>
-   cd <folder-bane>
-   ```
-
-2. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:5173](http://localhost:5173) in your browser
-
-## Available Scripts
-
-- **`npm run dev`** - Start the development server with hot module replacement
-- **`npm run build`** - Build for production (TypeScript check + Vite build)
-- **`npm run preview`** - Preview the production build locally
-
-## Key Components
-
-### Hero
-
-The landing section with animated title, subtitle, and call-to-action buttons. Dynamically displays years of experience calculated from May 2017.
-
-### About
-
-Bio section whose skills are visualized twice: categorized chip lists plus a full-width interactive mindmap (powered by [markmap](https://markmap.js.org/)) in a "Skill Map" band below. The mindmap markdown is generated from the single `skillCategories` source of truth in `About.tsx`, so categories and skills stay in sync automatically. It supports drag-to-pan, scroll-to-zoom, and click-to-collapse, and follows the site's light/dark theme via CSS custom properties. The heavy `markmap`/d3 dependencies are code-split and lazy-loaded so they don't bloat the initial bundle.
-
-### Masonry
-
-Grid layout showcasing key achievements and expertise areas. Includes skills, metrics, and project highlights with staggered animations.
-
-### Experience
-
-Timeline view of professional experience and roles.
-
-### Projects
-
-Showcase of notable projects and contributions.
-
-### Custom Hooks
-
-**`useScrollFrame`** - Provides scroll position awareness for in-view progress-based UI effects.
-
-### Utilities
-
-**`calculateYearsOfExperience(year, month, day?)`** - Calculates the number of full years between a start date and today. Used throughout the site to maintain up-to-date experience duration.
-
-## Styling
-
-Global styles are defined in `src/index.css`. The site features:
-
-- Fluid typography
-- Responsive grid layouts
-- CSS animations and transitions
-- Light/dark mode support (if implemented)
-
-## Animation System
-
-Animations are powered by AOS and CSS transitions:
-
-- Scroll-aware triggers using `data-aos` attributes
-- Delay-based staggered animations for lists and grids
-- Smooth CSS transform/opacity transitions for natural motion
-
-## Static Assets
-
-Place images in the `public/images/` folder. They'll be served at `/images/<filename>` in your components:
-
-```tsx
-<img src="/images/profile.jpg" alt="Profile" />
-```
-
-## Building for Production
+Requires **Node.js 20.19+** (CI uses Node 20.x).
 
 ```bash
-npm run build
+npm ci
+npm run dev
 ```
 
-This will:
+## Scripts
 
-1. Run TypeScript type checking
-2. Bundle and optimize with Vite
-3. Output to the `dist/` folder
+| Command                | Description                                                 |
+| ---------------------- | ----------------------------------------------------------- |
+| `npm run dev`          | Start Vite dev server with HMR                              |
+| `npm run build`        | Type-check (`tsc`) and build production bundle into `dist/` |
+| `npm run preview`      | Preview production build locally                            |
+| `npm run lint`         | Run ESLint across TypeScript files                          |
+| `npm run format`       | Format all supported files with Prettier                    |
+| `npm run format:check` | Check Prettier formatting (also run in PR CI)               |
 
-The production build is ready to be deployed to any static hosting service (Vercel, Netlify, GitHub Pages, etc.).
+## Deployment
 
-## Performance Optimizations
+Deployment is automated via `.github/workflows/deploy.yml` to **GitHub Pages** on pushes to `main` (`base: '/'`). Pull requests run `.github/workflows/test-deploy.yml` (`lint`, `format:check`, `build`).
 
-- Lazy loading of components
-- Optimized animations using `will-change` CSS
-- Memoized calculations with `useMemo`
-- Efficient scroll event handling
-
-## Future Enhancements
-
-- [ ] Add contact form with email integration
-- [ ] Implement dark mode toggle
-- [ ] Add blog section
-- [ ] Integrate with GitHub API for live project data
-- [ ] Add i18n for multiple languages
-
-## License
-
-This project is open source and available under the MIT License.
-
-## Author
-
-**Jian Hao** - Full Stack Software Engineer
-
-- 8+ years of experience with modern web technologies
-- Expertise in frontend frameworks, backend APIs, and DevOps
-
----
-
-For questions or feedback, feel free to get in touch through the contact section of the portfolio or open an issue in the repository.
+> **Note:** Merging to `main` publishes directly to `https://vernonht.github.io/`. To preview non-destructively, run `npm run preview` locally or open a preview build without merging.

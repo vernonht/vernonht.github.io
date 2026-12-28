@@ -1,10 +1,14 @@
 import AIDLC from './components/AIDLC'
 import CaseStudies from './components/CaseStudies'
+import ContactCTA from './components/ContactCTA'
+import Experience from './components/Experience'
+import Footer from './components/Footer'
 import GoogleAnalytics from './components/GoogleAnalytics'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ImpactLedger from './components/ImpactLedger'
 import Labs from './components/Labs'
+import Skills from './components/Skills'
 
 function App() {
   return (
@@ -17,7 +21,11 @@ function App() {
         <CaseStudies />
         <AIDLC />
         <Labs />
+        <Experience />
+        <Skills />
+        <ContactCTA />
       </main>
+      <Footer />
     </>
   )
 }

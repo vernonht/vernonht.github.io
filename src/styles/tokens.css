@@ -17,8 +17,6 @@
   --color-accent-soft: #f8e3da;
   --color-sage: #dce5da;
   --color-on-accent: #ffffff;
-  --color-on-ink: #f6f4ee;
-  --color-ink-surface: #181715;
 }
 
 [data-theme='dark'] {
@@ -32,6 +30,4 @@
   --color-accent-soft: #3a221b;
   --color-sage: #253028;
   --color-on-accent: #ffffff;
-  --color-on-ink: #f1efe8;
-  --color-ink-surface: #f1efe8;
 }
