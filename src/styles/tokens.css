@@ -1,0 +1,37 @@
+/* ---------------------------------------------------------------------------
+   Editorial Platform design tokens
+
+   Theme is switched with data-theme on <html>: "light" (default) | "dark".
+   Components reference only these custom properties.
+--------------------------------------------------------------------------- */
+
+:root,
+[data-theme='light'] {
+  --color-bg: #f6f4ee;
+  --color-surface: #fcfbf8;
+  --color-text: #181715;
+  --color-text-light: #615d55;
+  --color-border: #dcd8cd;
+  --color-border-strong: #b9b3a4;
+  --color-accent: #d94f2b;
+  --color-accent-soft: #f8e3da;
+  --color-sage: #dce5da;
+  --color-on-accent: #ffffff;
+  --color-on-ink: #f6f4ee;
+  --color-ink-surface: #181715;
+}
+
+[data-theme='dark'] {
+  --color-bg: #161513;
+  --color-surface: #1e1d1a;
+  --color-text: #f1efe8;
+  --color-text-light: #a8a296;
+  --color-border: #33312c;
+  --color-border-strong: #4d4a42;
+  --color-accent: #f0714c;
+  --color-accent-soft: #3a221b;
+  --color-sage: #253028;
+  --color-on-accent: #ffffff;
+  --color-on-ink: #f1efe8;
+  --color-ink-surface: #f1efe8;
+}

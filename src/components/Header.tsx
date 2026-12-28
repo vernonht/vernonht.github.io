@@ -1,155 +1,127 @@
-import { useEffect, useRef, useState } from 'react'
-import { PALETTES, PALETTE_LABELS, type Palette } from '../hooks/usePalette'
+import { useEffect, useState } from 'react'
+import { NAV_LINKS, PROFILE } from '../data/portfolio'
+import useTheme from '../hooks/useTheme'
 
-type HeaderProps = {
-  palette: Palette
-  onPaletteChange: (palette: Palette) => void
-}
-
-type PalettePickerProps = {
-  palette: Palette
-  onChange: (palette: Palette) => void
-}
-
-function PalettePicker({ palette, onChange }: PalettePickerProps) {
-  const [open, setOpen] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!open) return
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [open])
-
-  const selectPalette = (id: Palette) => {
-    onChange(id)
-    setOpen(false)
-  }
-
-  return (
-    <div className="palette-picker" ref={rootRef}>
-      <button
-        type="button"
-        className="theme-toggle"
-        onClick={() => setOpen((value) => !value)}
-        aria-label={`Change color palette (current: ${PALETTE_LABELS[palette]})`}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-      >
-        <i className="fas fa-palette" aria-hidden="true" />
-      </button>
-      {open && (
-        <ul className="palette-picker__menu" role="listbox" aria-label="Color palette">
-          {PALETTES.map((id) => (
-            <li key={id}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={id === palette}
-                className={`palette-picker__option${id === palette ? ' is-active' : ''}`}
-                onClick={() => selectPalette(id)}
-              >
-                <span className={`palette-swatch palette-swatch--${id}`} aria-hidden="true" />
-                {PALETTE_LABELS[id]}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  )
-}
-
-function Header({ palette, onPaletteChange }: HeaderProps) {
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('darkMode')
-    return saved ? JSON.parse(saved) : window.matchMedia('(prefers-color-scheme: dark)').matches
-  })
+function Header() {
+  const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light')
-    localStorage.setItem('darkMode', JSON.stringify(darkMode))
-  }, [darkMode])
+    if (!menuOpen) return
 
-  // Close menu on resize to desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768) setMenuOpen(false)
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
     }
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
+    const onResize = () => {
+      if (window.innerWidth > 920) setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
+  const isDark = theme === 'dark'
 
   return (
-    <header className="header">
-      <div className="container">
-        <a href="#" className="logo">
-          Jian Hao
+    <header className="site-header">
+      <div className="wrap header-inner">
+        <a href="#top" className="brand" onClick={closeMenu}>
+          <span className="brand-mark" aria-hidden="true">
+            {PROFILE.monogram}
+          </span>
+          <span>{PROFILE.name}</span>
         </a>
-        <nav className="nav">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-          <PalettePicker palette={palette} onChange={onPaletteChange} />
-          <button
-            className="theme-toggle"
-            onClick={() => setDarkMode(!darkMode)}
-            aria-label="Toggle dark mode"
-          >
-            <i className={`fa-solid ${darkMode ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
-          </button>
+
+        <nav className="nav" aria-label="Primary">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
         </nav>
-        <div className="header-mobile-controls">
-          <PalettePicker palette={palette} onChange={onPaletteChange} />
+
+        <div className="header-actions">
           <button
-            className="theme-toggle"
-            onClick={() => setDarkMode(!darkMode)}
-            aria-label="Toggle dark mode"
+            className="icon-btn"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={isDark}
+            title="Toggle light / dark theme"
           >
-            <i className={`fa-solid ${darkMode ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true" />
+            {isDark ? (
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            ) : (
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
           </button>
+
+          <a className="btn btn-primary btn-sm header-cta" href={`mailto:${PROFILE.email}`}>
+            Let’s talk
+          </a>
+
           <button
-            className="hamburger"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            className="icon-btn menu-toggle"
+            type="button"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            <span className={`hamburger-line ${menuOpen ? 'open' : ''}`} />
-            <span className={`hamburger-line ${menuOpen ? 'open' : ''}`} />
-            <span className={`hamburger-line ${menuOpen ? 'open' : ''}`} />
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {menuOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
           </button>
         </div>
       </div>
+
       {menuOpen && (
-        <nav className="mobile-nav">
-          <a href="#about" onClick={closeMenu}>
-            About
-          </a>
-          <a href="#projects" onClick={closeMenu}>
-            Projects
-          </a>
-          <a href="#experience" onClick={closeMenu}>
-            Experience
-          </a>
-          <a href="#contact" onClick={closeMenu}>
-            Contact
-          </a>
+        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile">
+          <div className="wrap mobile-nav-inner">
+            {NAV_LINKS.map((link) => (
+              <a key={link.href} href={link.href} onClick={closeMenu}>
+                {link.label}
+              </a>
+            ))}
+          </div>
         </nav>
       )}
     </header>
