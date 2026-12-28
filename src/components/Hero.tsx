@@ -1,39 +1,86 @@
-import { useRef, useState } from 'react'
-import { calculateYearsOfExperience } from '../utils/helpers'
-import TriangleCanvas from './animated/TriangleCanvas'
-import RevealCanvas from './animated/RevealCanvas'
+import { PROFILE } from '../data/portfolio'
 import useSectionAnalytics from '../hooks/useSectionAnalytics'
+import { calculateYearsOfExperience } from '../utils/helpers'
+import BlueprintCard from './BlueprintCard'
 
 function Hero() {
-  const heroRef = useRef<HTMLElement | null>(null)
-  // Calculate years of experience from May 2017
-  const [yearsOfExperience] = useState(() => calculateYearsOfExperience(2017, 5))
   useSectionAnalytics({
     sectionName: 'Hero',
     sectionId: 'hero',
+    threshold: 0.3,
   })
 
+  const years = calculateYearsOfExperience(2017, 5)
+
   return (
-    <section id="hero" className="hero" ref={heroRef}>
-      <TriangleCanvas />
-      <RevealCanvas containerRef={heroRef} />
-      <div className="container">
-        <h1 data-aos="fade-up" data-aos-delay="700">
-          Hi, I'm <span className="highlight">Jian Hao</span>
-        </h1>
-        <p className="subtitle" data-aos="fade-up" data-aos-delay="900">
-          Software Engineer
-        </p>
-        <p className="description" data-aos="fade-up" data-aos-delay="1100">
-          Full stack developer with {yearsOfExperience}+ years of experience building scalable web
-          applications, from micro-frontend systems to production-grade backend infrastructure and
-          CI/CD optimization.
-        </p>
-        <div className="cta-buttons" data-aos="fade-up" data-aos-delay="1300">
-          <a href="#about" className="btn btn-primary">
-            My Experience
-          </a>
-          {/* <a href="#contact" className="btn btn-secondary" data-aos="fade-up" data-aos-delay="1500">Get In Touch</a> */}
+    <section className="hero" id="hero">
+      <div className="wrap hero-grid">
+        <div>
+          <div className="eyebrow mono">
+            <span className="dot" aria-hidden="true" />
+            {PROFILE.role} · {PROFILE.location} ({PROFILE.timezone})
+          </div>
+          <h1>
+            I build platforms &amp; interfaces that let teams <em>ship with confidence.</em>
+          </h1>
+          <p className="hero-lead">
+            Full-stack engineer with <strong>{years}</strong>+ years across fintech, mobility, and
+            digital media. Specialized in Vue/Nuxt and React/Next architecture, micro-frontends, and
+            backend systems in NestJS and Laravel — with a bias toward measurable performance and
+            clean developer experience.
+          </p>
+          <div className="hero-ctas">
+            <a href="#work" className="btn btn-accent">
+              Explore case studies →
+            </a>
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="btn">
+              GitHub ↗
+            </a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="btn">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <div className="portrait-card">
+          <div className="stamp">Platform mindset · Full-stack hands</div>
+          <div className="portrait-frame">
+            <div className="profile-top">
+              <div className="monogram" aria-hidden="true">
+                {PROFILE.monogram}
+              </div>
+              <div>
+                <div className="profile-name">{PROFILE.name}</div>
+                <div className="profile-sub">
+                  {PROFILE.role} · {PROFILE.location}
+                </div>
+              </div>
+            </div>
+            <div className="blueprint">
+              <div className="mono blueprint-label">Architecture blueprint</div>
+              <BlueprintCard />
+            </div>
+            <div className="profile-facts">
+              <div>
+                <span>Now</span>
+                <span>Morningstar · Portfolio platforms</span>
+              </div>
+              <div>
+                <span>Before</span>
+                <span>Mindvalley · SOCAR · Jobstore</span>
+              </div>
+              <div>
+                <span>Degree</span>
+                <span>Info System Security · APU</span>
+              </div>
+            </div>
+          </div>
+          <div className="portrait-caption mono">
+            <span>Fig. 01 — App blueprint</span>
+            <a href="#aidlc" className="caption-link">
+              AIDLC workflow ↓
+            </a>
+          </div>
         </div>
       </div>
     </section>
