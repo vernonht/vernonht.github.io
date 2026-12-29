@@ -1,0 +1,237 @@
+.xp-list {
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.xp-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.xp-period {
+  color: var(--color-text-light);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  padding-top: 4px;
+}
+
+.xp-row h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.xp-company {
+  color: var(--color-accent);
+  font-weight: 500;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.xp-loc {
+  font-size: 12px;
+  color: var(--color-text-light);
+}
+
+.xp-highlights {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--color-text-light);
+  font-size: 14.5px;
+  display: grid;
+  gap: 6px;
+}
+
+.xp-highlights strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.xp-tags {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+.edu-banner {
+  margin-top: 28px;
+  padding: 24px 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.edu-kicker {
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+
+.edu-period {
+  color: var(--color-text-light);
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skill-group {
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.skill-group h3 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-pill {
+  font-size: 13px;
+  padding: 5px 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.skill-pill-link {
+  border-color: var(--color-accent);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.skill-pill-link:hover {
+  background: var(--color-accent-soft);
+}
+
+/* Contact */
+.contact-section {
+  padding: 72px 0 24px;
+}
+
+.contact-card {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-radius: 12px;
+  padding: 64px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.contact-kicker {
+  opacity: 0.7;
+  margin-bottom: 14px;
+}
+
+.contact-card h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.08;
+  margin: 0 0 16px;
+  letter-spacing: -0.02em;
+}
+
+.contact-card p {
+  color: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  margin: 0;
+  font-size: 16px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.contact-actions .btn {
+  border-color: color-mix(in srgb, var(--color-bg) 35%, transparent);
+}
+
+.contact-outline-btn {
+  color: var(--color-bg);
+  background: transparent;
+}
+
+.contact-outline-btn:hover {
+  background: color-mix(in srgb, var(--color-bg) 10%, transparent);
+  border-color: var(--color-bg);
+}
+
+.contact-actions .btn-accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* Footer */
+.site-footer {
+  padding-top: 32px;
+  padding-bottom: 48px;
+  color: var(--color-text-light);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 920px) {
+  .xp-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .edu-banner {
+    padding: 20px;
+  }
+  .contact-card {
+    padding: 32px 22px;
+  }
+}

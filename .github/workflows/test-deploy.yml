@@ -30,8 +30,8 @@ jobs:
       - name: Run lint
         run: npm run lint
 
-      - name: Run prettier
-        run: npm run prettier
+      - name: Check formatting with prettier
+        run: npm run format:check
 
       - name: Build
         run: npm run build

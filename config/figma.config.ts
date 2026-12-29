@@ -1,8 +1,9 @@
 // Figma MCP Configuration
-// This file provides metadata for Code Connect mappings between Figma designs and React components
+// Metadata for mapping Figma designs to Editorial Platform React components
 
 export const figmaConfig = {
   projectName: 'Portfolio Landing Page',
+  designSystem: 'Editorial Platform',
   fileKey: '9W4njGh1dj62MaFaEuIOlC',
 
   // Component mappings from Figma to source code
@@ -10,105 +11,136 @@ export const figmaConfig = {
     Header: {
       source: 'src/components/Header.tsx',
       label: 'React',
-      description: 'Navigation header with theme toggle and mobile menu',
+      description: 'Sticky header with monogram, nav, mobile menu and theme toggle',
     },
     Hero: {
       source: 'src/components/Hero.tsx',
       label: 'React',
-      description: 'Hero section with introduction and CTA buttons',
+      description: 'Editorial hero headline, CTAs and profile/blueprint card',
     },
-    About: {
-      source: 'src/components/About.tsx',
+    BlueprintCard: {
+      source: 'src/components/BlueprintCard.tsx',
       label: 'React',
-      description: 'About section with skill categories',
+      description: 'Product-agnostic SVG architecture blueprint',
     },
-    Projects: {
-      source: 'src/components/Projects.tsx',
+    ImpactLedger: {
+      source: 'src/components/ImpactLedger.tsx',
       label: 'React',
-      description: 'Project showcase with cards',
+      description: 'Four-column impact metrics strip',
+    },
+    CaseStudies: {
+      source: 'src/components/CaseStudies.tsx',
+      label: 'React',
+      description: 'Filterable editorial case studies with screenshot gallery',
+    },
+    Lightbox: {
+      source: 'src/components/Lightbox.tsx',
+      label: 'React',
+      description: 'Accessible screenshot gallery modal',
+    },
+    AiWorkflow: {
+      source: 'src/components/AiWorkflow.tsx',
+      label: 'React',
+      description: 'AI-assisted development workflow diagram and steps',
+    },
+    Labs: {
+      source: 'src/components/Labs.tsx',
+      label: 'React',
+      description: 'Labs and open-source side projects grid',
     },
     Experience: {
       source: 'src/components/Experience.tsx',
       label: 'React',
-      description: 'Experience/timeline section',
+      description: 'Career experience ledger and education banner',
     },
-    Masonry: {
-      source: 'src/components/Masonry.tsx',
+    Skills: {
+      source: 'src/components/Skills.tsx',
       label: 'React',
-      description: 'Masonry grid layout',
+      description: 'Six-group capabilities grid',
+    },
+    ContactCTA: {
+      source: 'src/components/ContactCTA.tsx',
+      label: 'React',
+      description: 'Contact call-to-action card with mailto and copy email',
     },
     Footer: {
       source: 'src/components/Footer.tsx',
       label: 'React',
-      description: 'Footer with links and information',
+      description: 'Footer with copyright and text links',
     },
   },
 
-  // Design tokens mapping
+  // Design tokens mapping (mirrors src/styles/tokens.css)
   designTokens: {
     colors: {
       light: {
-        primary: '#780000',
-        primaryDark: '#4b0000',
-        text: '#1f2937',
-        textLight: '#6b7280',
-        bg: '#ffffff',
-        bgAlt: '#f9fafb',
-        border: '#e5e7eb',
+        bg: '#F6F4EE',
+        surface: '#FCFBF8',
+        text: '#181715',
+        textLight: '#615D55',
+        border: '#DCD8CD',
+        borderStrong: '#B9B3A4',
+        accent: '#D94F2B',
+        accentSoft: '#F8E3DA',
+        sage: '#DCE5DA',
+        onAccent: '#FFFFFF',
       },
       dark: {
-        primary: '#c1121f',
-        primaryDark: '#780000',
-        text: '#f9fafb',
-        textLight: '#9ca3af',
-        bg: '#111827',
-        bgAlt: '#1f2937',
-        border: '#374151',
+        bg: '#161513',
+        surface: '#1E1D1A',
+        text: '#F1EFE8',
+        textLight: '#A8A296',
+        border: '#33312C',
+        borderStrong: '#4D4A42',
+        accent: '#F0714C',
+        accentSoft: '#3A221B',
+        sage: '#253028',
+        onAccent: '#FFFFFF',
       },
     },
     typography: {
-      fontFamily:
-        "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif",
+      display: "'Fraunces', Georgia, serif",
+      body: "'Space Grotesk', sans-serif",
+      mono: "'JetBrains Mono', monospace",
       lineHeight: 1.6,
     },
     spacing: {
-      xs: '0.25rem', // 4px
-      sm: '0.5rem', // 8px
-      md: '0.75rem', // 12px
-      base: '1rem', // 16px
-      lg: '1.5rem', // 24px
-      xl: '2rem', // 32px
+      xs: '4px',
+      sm: '8px',
+      md: '16px',
+      lg: '24px',
+      xl: '32px',
+      section: '88px',
     },
   },
 
-  // Animation presets
-  animations: {
-    springSmooth: { damping: 20, stiffness: 50, mass: 1 },
-    springSnappy: { damping: 15, stiffness: 100 },
-    aosDuration: 800,
-    aosEasing: 'ease-in-out',
+  // Motion conventions (CSS transitions, no AOS)
+  transitions: {
+    themeChange: 'background-color 0.25s ease, color 0.25s ease',
+    interactiveHover: '0.15s ease',
   },
 
-  // Responsive breakpoints
+  // Responsive breakpoints (matches CSS media queries)
   breakpoints: {
     mobile: '0px',
-    tablet: '768px',
-    desktop: '1024px',
-    maxWidth: '1100px',
+    compact: '560px',
+    desktop: '920px',
+    maxWidth: '1180px',
   },
 
   // Asset paths
   assetPaths: {
-    images: '/images/external-logo/',
-    icons: 'Font Awesome 6.5.1 (CDN)',
+    logos: '/images/external-logo/',
+    screenshots: '/images/screenshots/',
+    icons: 'Inline SVG for UI controls; Font Awesome 6.5.1 (CDN) for GitHub/LinkedIn brand icons',
   },
 
-  // Code Connect best practices
   bestPractices: {
     naming: 'Use React component names matching Figma component names',
-    styling: 'Reference CSS variables from src/index.css, never hardcode colors',
-    animations: 'Use useScrollFrame hook or data-aos attributes for triggers',
-    props: 'Document component props that control variants or state',
-    accessibility: 'Ensure WCAG AA color contrast (4.5:1 for text)',
+    content: 'Keep copy and links in src/data/portfolio.ts with types in src/types/portfolio.ts',
+    styling: 'Use CSS custom properties from src/styles/tokens.css (imported via src/index.css)',
+    animations: 'Use CSS transitions with prefers-reduced-motion support',
+    accessibility:
+      'Ensure WCAG AA contrast (4.5:1 for body text), keyboard support and aria attributes',
   },
 }

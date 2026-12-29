@@ -1,0 +1,256 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.case-list {
+  display: grid;
+  gap: 64px;
+}
+
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+  padding-top: 44px;
+  border-top: 1px solid var(--color-border);
+}
+
+.case:nth-child(even) .case-media {
+  order: 2;
+}
+
+.case-num {
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.case h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 34px;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.case p {
+  color: var(--color-text-light);
+  margin: 0 0 18px;
+  font-size: 15.5px;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px dashed var(--color-border-strong);
+  border-bottom: 1px dashed var(--color-border-strong);
+  margin: 0 0 20px;
+}
+
+.case-facts dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 4px;
+}
+
+.case-facts dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.case-note {
+  color: var(--color-text-light);
+}
+
+.case-media {
+  position: relative;
+  min-width: 0;
+}
+
+.shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+
+.shot-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.5s ease;
+}
+
+.shot-btn:hover img {
+  transform: scale(1.03);
+}
+
+.shot-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.shot-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--color-text-light);
+  margin-top: 10px;
+}
+
+.logo-panel {
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 290px;
+  gap: 20px;
+}
+
+.logo-img {
+  max-width: 220px;
+  width: 100%;
+}
+
+.logo-caption {
+  color: var(--color-text-light);
+  text-align: center;
+  font-size: 11px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 14, 12, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox-inner {
+  max-width: 1100px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.lightbox-stage {
+  overflow: hidden;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.lightbox-inner img {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+}
+
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #f6f4ee;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+
+.lightbox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.lightbox-btn,
+.lightbox-close {
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lightbox-close {
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+.lightbox-btn:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 2px solid #f0714c;
+  outline-offset: 2px;
+}
+
+@media (max-width: 920px) {
+  .case {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .case:nth-child(even) .case-media {
+    order: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .case-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case h3 {
+    font-size: 28px;
+  }
+  .lightbox {
+    padding: 12px;
+  }
+}

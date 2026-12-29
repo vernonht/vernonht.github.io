@@ -1,3 +1,4 @@
+import { PROFILE } from '../data/portfolio'
 import useSectionAnalytics from '../hooks/useSectionAnalytics'
 
 function Footer() {
@@ -5,33 +6,24 @@ function Footer() {
   useSectionAnalytics({
     sectionName: 'Contact/Footer',
     sectionId: 'footer',
+    threshold: 0.5,
   })
 
   return (
-    <footer id="footer" className="footer">
-      <div className="container">
-        <div className="social-links">
-          <a
-            href="https://github.com/vernonht"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <i className="fa-brands fa-github"></i>
+    <footer id="footer" className="site-footer">
+      <div className="wrap footer-inner">
+        <span>&copy; {currentYear} Chu Jian Hao · Senior Software Engineer</span>
+        <div className="footer-links">
+          <a href="#ai-workflow">AI Workflow</a>
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
           </a>
-          <a
-            href="https://www.linkedin.com/in/chu-jian-hao-b39062122/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <i className="fa-brands fa-linkedin"></i>
+          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
           </a>
-          <a href="mailto:vernonht@gmail.com" aria-label="Email">
-            <i className="fa-solid fa-envelope"></i>
-          </a>
+          <a href={`mailto:${PROFILE.email}`}>Email</a>
+          <a href="#top">Back to top ↑</a>
         </div>
-        <p>&copy; {currentYear} Chu Jian Hao. All rights reserved.</p>
       </div>
     </footer>
   )
