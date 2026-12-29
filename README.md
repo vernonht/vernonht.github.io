@@ -32,7 +32,7 @@ The approved static concept and the full overhaul spec are preserved in the repo
 - **Vite 8** for bundling and dev server
 - **CSS custom properties** (`src/styles/tokens.css`) with `data-theme="light" | "dark"` — light is the default signature theme, persisted in `localStorage` under `jh-theme` with a pre-paint script to avoid theme flash
 - **react-ga4** (`GoogleAnalytics.tsx` + `useSectionAnalytics.ts`) for pageview and `section_view` tracking
-- **Inline SVG** for icons and diagrams (no icon-font or CSS framework dependency)
+- **Inline SVG** for diagrams and UI controls, plus **Font Awesome 6** (CDN) for GitHub/LinkedIn brand icons in the hero
 
 ## Project Structure
 

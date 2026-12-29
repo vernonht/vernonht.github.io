@@ -31,8 +31,8 @@
 .hero h1 {
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 500;
-  font-size: clamp(44px, 6.2vw, 78px);
-  line-height: 1.04;
+  font-size: clamp(33px, 4.4vw, 56px);
+  line-height: 1.08;
   letter-spacing: -0.03em;
   margin: 0 0 28px;
 }
@@ -58,6 +58,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.hero-ctas .btn i {
+  font-size: 16px;
+  line-height: 1;
 }
 
 .portrait-card {
@@ -256,7 +261,7 @@
     padding: 56px 0 44px;
   }
   .hero h1 {
-    font-size: 40px;
+    font-size: clamp(25px, 7.6vw, 33px);
   }
   .hero-lead {
     font-size: 16.5px;

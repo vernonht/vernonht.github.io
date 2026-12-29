@@ -132,7 +132,7 @@ export const figmaConfig = {
   assetPaths: {
     logos: '/images/external-logo/',
     screenshots: '/images/screenshots/',
-    icons: 'Inline SVG (no external icon font)',
+    icons: 'Inline SVG for UI controls; Font Awesome 6.5.1 (CDN) for GitHub/LinkedIn brand icons',
   },
 
   bestPractices: {

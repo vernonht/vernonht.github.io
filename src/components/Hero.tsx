@@ -21,23 +21,27 @@ function Hero() {
             {PROFILE.role} · {PROFILE.location} ({PROFILE.timezone})
           </div>
           <h1>
-            I build platforms &amp; interfaces that let teams <em>ship with confidence.</em>
+            Building faster with AI,
+            <br />
+            <em>with humans in control.</em>
           </h1>
           <p className="hero-lead">
-            Full-stack engineer with <strong>{years}</strong>+ years across fintech, mobility, and
-            digital media. Specialized in Vue/Nuxt and React/Next architecture, micro-frontends, and
-            backend systems in NestJS and Laravel — with a bias toward measurable performance and
-            clean developer experience.
+            Senior Software Engineer with <strong>{years}</strong>+ years across fintech, mobility,
+            and digital media — from Vue/Nuxt and React/Next micro-frontends to NestJS, Laravel, and
+            event-driven backends. I combine engineering rigor and AI-assisted workflows so speed
+            never comes at the cost of quality.
           </p>
           <div className="hero-ctas">
             <a href="#work" className="btn btn-accent">
               Explore case studies →
             </a>
             <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="btn">
-              GitHub ↗
+              <i className="fa-brands fa-github" aria-hidden="true" />
+              <span>GitHub ↗</span>
             </a>
             <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="btn">
-              LinkedIn ↗
+              <i className="fa-brands fa-linkedin" aria-hidden="true" />
+              <span>LinkedIn ↗</span>
             </a>
           </div>
         </div>

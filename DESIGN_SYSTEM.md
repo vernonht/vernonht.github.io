@@ -108,6 +108,11 @@ Rules for both:
 
 ---
 
-## 7. Figma Notes
+## 7. Icons
+
+- UI controls and diagrams use inline SVG so they inherit `currentColor` cleanly.
+- Social brand icons in the hero (GitHub and LinkedIn) use Font Awesome 6.5.1 (`fa-brands fa-github`, `fa-brands fa-linkedin`) loaded via cdnjs stylesheet in `index.html`.
+
+## 8. Figma Notes
 
 `config/figma.config.ts` maps Figma components to the React components above. See `FIGMA_INTEGRATION.md` for workflow notes — never commit the Figma HTML capture script into `index.html`.
